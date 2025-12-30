@@ -131,7 +131,7 @@ CREATE TABLE IF NOT EXISTS reminders (
     completed_at        TIMESTAMPTZ
 );
 
-- Harmonogramy serwisów okresowych
+-- Harmonogramy serwisów okresowych
 CREATE TABLE IF NOT EXISTS service_schedules (
     id                  BIGSERIAL PRIMARY KEY,
     user_id             BIGINT NOT NULL REFERENCES users(id) ON DELETE CASCADE,
@@ -146,7 +146,7 @@ CREATE TABLE IF NOT EXISTS service_schedules (
     created_at          TIMESTAMPTZ NOT NULL DEFAULT NOW()
 );
 
-- Tankowania / spalanie
+-- Tankowania / spalanie
 CREATE TABLE IF NOT EXISTS fuel_logs (
     id              BIGSERIAL PRIMARY KEY,
     user_id         BIGINT NOT NULL REFERENCES users(id) ON DELETE CASCADE,
@@ -161,7 +161,7 @@ CREATE TABLE IF NOT EXISTS fuel_logs (
     created_at      TIMESTAMPTZ NOT NULL DEFAULT NOW()
 );
 
-- Trasy (realne / planowane)
+-- Trasy (realne / planowane)
 CREATE TABLE IF NOT EXISTS trips (
     id              BIGSERIAL PRIMARY KEY,
     user_id         BIGINT NOT NULL REFERENCES users(id) ON DELETE CASCADE,
@@ -713,9 +713,7 @@ def delete_schedule(sid):
         )
     return jsonify({"ok": True})
 
-
 # Tankowania 
-
 
 @app.get("/api/fuel_logs")
 @login_required
@@ -818,9 +816,7 @@ def delete_fuel_log(fid):
         )
     return jsonify({"ok": True})
 
-
 # --- Trasy ---
-
 
 @app.get("/api/trips")
 @login_required
@@ -856,7 +852,6 @@ def list_trips():
         safe.append(d)
 
     return jsonify(safe)
-
 
 @app.post("/api/trips")
 @login_required
@@ -924,7 +919,6 @@ def add_trip():
         )
     return jsonify({"ok": True})
 
-
 @app.delete("/api/trips/<int:tid>")
 @login_required
 def delete_trip(tid):
@@ -936,8 +930,8 @@ def delete_trip(tid):
         )
     return jsonify({"ok": True})
 
-
 # --- Statystyki / TCO ---
+
 @app.get("/api/stats")
 @login_required
 def stats():
@@ -1222,7 +1216,6 @@ INDEX_HTML = """
   <meta name=viewport content="width=device-width,initial-scale=1">
   <title>{APP_TITLE}</title>
   <link rel="icon" type="image/svg+xml" href="/favicon.svg">
-
 
   <script>
     function showLanding(){ $('landing').style.display = 'flex'; }
@@ -2648,7 +2641,6 @@ INDEX_HTML = """
       if (!seen) showLanding();
     });
 
-
     Object.assign(window, {
       openAuthModal, closeAuthModal, openReminders, closeReminders, openSchedules, closeSchedules, backdropClose,
       register, login, logout,
@@ -2666,7 +2658,6 @@ INDEX_HTML = """
 </body>
 </html>
 """
-
 
 @app.get("/")
 def index_page():
